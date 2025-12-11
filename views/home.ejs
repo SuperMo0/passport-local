@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1> Welecom <%= user.email %>
+    </h1>
+    <form action="/logout" method="post">
+        <button>Logout</button>
+    </form>
+    <% if (user) { %>
+        <form action="/secret" method="post">
+            <label for="secret">enter the secret code to become a member</label>
+            <input type="text" name="secret" id="secret">
+            <button>try</button>
+        </form>
+
+        <form action="/post" method="post">
+            <label for="post">Write your thoughts</label>
+            <textarea style="display: block; width: 500px;" name="post" id="post"></textarea>
+            <button type="submit">post</button>
+        </form>
+
+        <% } %>
+
+
+            <% posts.forEach(element=> { %>
+                <div class="border">
+                    <% if (user.member) { %>
+                        <p>user: <%= element.email %>
+                        </p>
+                        <% } else { %>
+                            <p>user:unknown </p>
+                            <p>you need to be inside the club to know who posted this</p>
+                            <% } %>
+                                <p>
+                                    <%= element.message %>
+                                </p>
+
+                </div>
+
+                <% }) %>
+                    <style>
+                        .border {
+                            border: 1px solid tomato;
+                            padding: 10px;
+                        }
+
+                        p:last-of-type {
+                            color: rgba(0, 0, 0, 0.712);
+                            margin-top: 20px;
+
+                        }
+                    </style>
+
+
+
+
+
+
+</body>
+
+</html>
